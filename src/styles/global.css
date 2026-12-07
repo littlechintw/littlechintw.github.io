@@ -84,3 +84,17 @@ body {
 .article-prose pre {
   overflow-x: auto;
 }
+
+/* 前後篇／歸檔列表共用的卡片連結（文章頁、近況頁） */
+.adjacent-link {
+  display: block;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 1rem 1.25rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.adjacent-link:hover {
+  border-color: rgba(196, 181, 253, 0.8);
+  background-color: rgba(255, 255, 255, 0.04);
+}

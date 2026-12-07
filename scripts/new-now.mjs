@@ -19,4 +19,4 @@ if (existsSync(target)) {
 
 copyFileSync(template, target);
 console.log(`已建立 ${target}`);
-console.log('寫完把 draft 改成 false，推上 main 就會成為 /now/ 的最新一期，舊的自動進歸檔。');
+console.log('寫完把 draft 改成 false，推上 main 就會成為 /now/ 的最新一期，舊的每一期保留在 /now/YYYY-MM-DD/。');

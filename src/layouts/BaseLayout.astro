@@ -13,6 +13,8 @@ interface Props {
   modifiedTime?: Date;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
+  /** 這一頁的內容以另一個網址為主時填寫（例如最新一期近況的固定網址指向 /now/） */
+  canonicalPath?: string;
 }
 
 const SITE_NAME = 'littlechin.tw';
@@ -27,11 +29,12 @@ const {
   modifiedTime,
   jsonLd,
   noindex = false,
+  canonicalPath,
 } = Astro.props;
 
 const site = Astro.site ?? new URL('https://littlechin.tw');
 const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/index.html';
-const canonical = new URL(isHome ? '/' : Astro.url.pathname, site).href;
+const canonical = new URL(canonicalPath ?? (isHome ? '/' : Astro.url.pathname), site).href;
 const fullTitle = isHome ? title : `${title}｜${SITE_NAME}`;
 const ogImage = image ? new URL(image, site).href : DEFAULT_IMAGE;
 ---

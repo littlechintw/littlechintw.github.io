@@ -16,6 +16,11 @@ export function entryDate(entry: NowEntry): Date {
   return date;
 }
 
+/** 每一期自己的固定網址：/now/2026-10-20/。最新的一期同時也顯示在 /now/。 */
+export function nowUrl(entry: NowEntry): string {
+  return `/now/${entry.id}/`;
+}
+
 /** 所有近況，新到舊。開發模式會連草稿一起顯示，正式 build 排除 draft: true。 */
 export async function getNowEntries(): Promise<NowEntry[]> {
   const entries = await getCollection('now', ({ data }) => (import.meta.env.PROD ? !data.draft : true));

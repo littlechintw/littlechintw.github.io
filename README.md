@@ -30,12 +30,13 @@ npm run new -- "文章標題" my-post-slug --tags 開發,工具
 ```
 src/
 ├── content/blog/*.md        # 文章（檔名 = 網址 slug）
-├── content/now/*.md         # 近況頁，檔名 = 日期（YYYY-MM-DD.md），最新一期自動顯示在 /now/
+├── content/now/*.md         # 近況頁，檔名 = 日期（YYYY-MM-DD.md），最新一期顯示在 /now/，每一期另有 /now/YYYY-MM-DD/
 ├── content.config.ts        # 文章 frontmatter 的欄位與驗證規則
 ├── data.json                # 首頁的個人資料、專案、經歷
 ├── pages/                   # 每個檔案對應一個網址
 │   ├── index.astro          #   /            首頁
-│   ├── now.astro            #   /now/        近況（最新一期 + 歸檔）
+│   ├── now/index.astro      #   /now/        近況（最新一期 + 過往列表）
+│   ├── now/[id].astro       #   /now/2026-10-20/  每一期近況的固定網址
 │   ├── about.astro          #   /about/      關於
 │   ├── contact.astro        #   /contact/    聯絡
 │   ├── privacy.astro        #   /privacy/    隱私權政策

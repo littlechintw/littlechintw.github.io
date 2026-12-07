@@ -1,0 +1,87 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { entryDate, getNowEntries, nowUrl } from '../../lib/now';
+import { formatDate, isoDate } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const entries = await getNowEntries();
+  return entries.map((entry, index) => ({
+    params: { id: entry.id },
+    props: {
+      entry,
+      // entries 是新到舊，所以「下一期」是較新的那期
+      newer: index > 0 ? entries[index - 1] : null,
+      older: index < entries.length - 1 ? entries[index + 1] : null,
+    },
+  }));
+}
+
+const { entry, newer, older } = Astro.props;
+const { Content } = await render(entry);
+const date = entryDate(entry);
+const dateText = formatDate(date);
+const isLatest = !newer;
+
+const title = entry.data.title ? `${dateText}的近況：${entry.data.title}` : `${dateText}的近況`;
+const description = `小群在 ${dateText} 寫下的近況${entry.data.summary ? `（${entry.data.summary}）` : ''}：當時正在做、正在學、正在關注的事。`;
+---
+<BaseLayout
+  title={title}
+  description={description}
+  type="article"
+  publishedTime={date}
+  noindex={entry.data.draft}
+  canonicalPath={isLatest ? '/now/' : undefined}
+>
+  <article class="mx-auto max-w-3xl px-6 pt-16 pb-12 lg:px-8">
+    <header>
+      <a href="/now/" class="text-sm text-gray-400 hover:text-violet-200">&larr; 最新近況</a>
+      <p class="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-violet-300">Now · {entry.id}</p>
+      <h1 class="mt-3 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+        {entry.data.title ?? `${dateText}的近況`}
+      </h1>
+      <p class="mt-3 text-sm text-gray-400">
+        寫於 <time datetime={isoDate(date)}>{dateText}</time>
+        {entry.data.summary && <span> · {entry.data.summary}</span>}
+        {entry.data.draft && <span class="ml-2 rounded-full border border-amber-400/50 px-2 py-0.5 text-xs text-amber-300">草稿</span>}
+      </p>
+    </header>
+
+    <aside class="mt-8 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-4 text-sm leading-7 text-gray-300">
+      {isLatest ? (
+        <p>
+          這是目前最新的一期，同時也顯示在 <a href="/now/" class="text-violet-300 hover:text-violet-200">/now/</a>。這個網址會一直保留這一期的內容。
+        </p>
+      ) : (
+        <p>
+          <strong class="text-gray-100">這是過往的近況。</strong>
+          內容停留在 {dateText}，之後沒有再更新。想知道我現在在做什麼，請看<a href="/now/" class="text-violet-300 hover:text-violet-200">最新的近況</a>。
+        </p>
+      )}
+    </aside>
+
+    <div class="article-prose prose prose-invert mt-10 max-w-none prose-headings:tracking-tight prose-p:leading-8">
+      <Content />
+    </div>
+
+    {(older || newer) && (
+      <nav class="mt-12 grid gap-4 border-t border-white/10 pt-8 sm:grid-cols-2" aria-label="前後期近況">
+        {older ? (
+          <a href={nowUrl(older)} class="adjacent-link">
+            <span class="text-xs uppercase tracking-widest text-gray-500">上一期</span>
+            <span class="mt-1 block text-sm font-medium text-gray-100">&larr; {formatDate(entryDate(older))}</span>
+          </a>
+        ) : (
+          <span></span>
+        )}
+        {newer && (
+          <a href={nowUrl(newer)} class="adjacent-link sm:text-right">
+            <span class="text-xs uppercase tracking-widest text-gray-500">下一期</span>
+            <span class="mt-1 block text-sm font-medium text-gray-100">{formatDate(entryDate(newer))} &rarr;</span>
+          </a>
+        )}
+      </nav>
+    )}
+  </article>
+</BaseLayout>
