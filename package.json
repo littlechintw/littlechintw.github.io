@@ -17,11 +17,11 @@
     "fix:zh": "python3 -I scripts/zh-format.py write src/content/blog src/content/now && autocorrect --fix src/content"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
     "@astrojs/vue": "^7.1.6",
-    "astro": "^7.4.13",
-    "vue": "^3.5.46"
+    "astro": "^7.4.14",
+    "vue": "^3.5.47"
   },
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.20",
